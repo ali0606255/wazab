@@ -11,6 +11,9 @@ const SITE_URL = "https://menus.example.com";
 
 const isLocale = (value: string): value is Locale => (LOCALES as readonly string[]).includes(value);
 
+// With Supabase this returns [] (see listTenantSlugs): no menu is built ahead of time. Each
+// one is generated on its first visit and refreshed afterwards, so a new business needs no
+// rebuild. Next.js requires the empty array (not a partial list) for that behaviour.
 export async function generateStaticParams() {
   const slugs = await listTenantSlugs();
   return slugs.flatMap((tenant) => LOCALES.map((locale) => ({ tenant, locale })));

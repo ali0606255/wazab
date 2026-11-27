@@ -8,7 +8,7 @@ export { MenuCategory } from "./components/MenuCategory";
 export { MenuItemCard } from "./components/MenuItemCard";
 export { SearchFilter } from "./components/SearchFilter";
 
-export { MenuDataError, parseMenuData } from "./parse";
+export { MenuDataError, isValidSlug, parseMenuData } from "./parse";
 export { pick, resolveBrand, resolveMenu, type ResolvedBrand } from "./resolve";
 export {
   DEFAULT_THEME,

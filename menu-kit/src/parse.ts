@@ -28,6 +28,11 @@ export class MenuDataError extends Error {
 }
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
+
+/** True for a string that is a valid business slug (the URL segment that names a menu). */
+export function isValidSlug(value: unknown): value is string {
+  return typeof value === "string" && SLUG.test(value);
+}
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const CURRENCY = /^[A-Z]{3}$/;
 const RADII: readonly RadiusPreset[] = ["sharp", "soft", "round"];
@@ -138,7 +143,7 @@ export function parseMenuData(input: unknown): MenuData {
   if (!isRecord(input)) throw new MenuDataError("document is not an object");
   if (input.version !== 1) throw new MenuDataError("unsupported version");
 
-  const slug = typeof input.slug === "string" && SLUG.test(input.slug) ? input.slug : undefined;
+  const slug = isValidSlug(input.slug) ? input.slug : undefined;
   if (!slug) throw new MenuDataError("invalid slug");
 
   const locales = Array.isArray(input.locales)
