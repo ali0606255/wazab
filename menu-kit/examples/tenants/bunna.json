@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "slug": "bunna",
+  "locales": ["ar", "en"],
+  "defaultLocale": "en",
+  "currency": "AED",
+  "digits": "latn",
+  "brand": {
+    "name": { "ar": "بُنّة", "en": "Bunna" },
+    "kicker": { "ar": "محمصة وقهوة مختصة", "en": "Roastery & specialty coffee" },
+    "tagline": { "ar": "حمّصناها اليوم", "en": "Roasted this morning" },
+    "storyTitle": { "ar": "قصتنا", "en": "Our story" },
+    "storyBody": {
+      "ar": "نحمّص حبوبنا يومياً على دفعات صغيرة، ونقدّمها طازجة.",
+      "en": "We roast in small batches every day and serve it the same morning."
+    },
+    "address": { "ar": "دبي، الإمارات", "en": "Dubai, UAE" },
+    "hours": { "ar": "٦ ص – ١٠ م", "en": "6 AM – 10 PM" },
+    "metaTitle": { "ar": "بُنّة | قهوة مختصة", "en": "Bunna | Specialty Coffee" }
+  },
+  "theme": {
+    "colors": {
+      "ground": "#14110f",
+      "surface": "#1f1b18",
+      "ink": "#f3ece2",
+      "accent": "#e0952f",
+      "footerBg": "#0b0907",
+      "footerFg": "#d9cfc2"
+    },
+    "fonts": {
+      "display": "Georgia, serif",
+      "body": "system-ui, sans-serif",
+      "arabic": "var(--font-plex-arabic), system-ui, sans-serif"
+    },
+    "radius": "sharp",
+    "pattern": null
+  },
+  "features": { "prices": true, "calories": false, "search": true },
+  "categories": [
+    {
+      "id": "espresso",
+      "name": { "ar": "إسبريسو", "en": "Espresso bar" },
+      "items": [
+        {
+          "id": "flat-white",
+          "name": { "ar": "فلات وايت", "en": "Flat white" },
+          "description": { "en": "Double ristretto, silky milk." },
+          "price": 18,
+          "image": "/menu/latte.webp",
+          "badges": ["popular"]
+        },
+        {
+          "id": "cappuccino",
+          "name": { "ar": "كابتشينو", "en": "Cappuccino" },
+          "price": 17,
+          "image": "/menu/cappuccino.webp"
+        },
+        { "id": "espresso", "name": { "ar": "إسبريسو", "en": "Espresso" }, "price": 12 }
+      ]
+    },
+    {
+      "id": "filter",
+      "name": { "ar": "قهوة مفلترة", "en": "Filter" },
+      "items": [
+        {
+          "id": "v60-hot",
+          "name": { "ar": "V60 حار", "en": "V60 hot" },
+          "price": 21,
+          "image": "/menu/hot-v60.webp",
+          "badges": ["new"]
+        },
+        {
+          "id": "v60-cold",
+          "name": { "ar": "V60 بارد", "en": "V60 iced" },
+          "price": 23,
+          "image": "/menu/cold-v60.webp"
+        }
+      ]
+    },
+    {
+      "id": "bites",
+      "name": { "ar": "حلا", "en": "Bites" },
+      "items": [
+        {
+          "id": "choc-cake",
+          "name": { "ar": "كيك شوكولاتة", "en": "Chocolate cake" },
+          "price": 26,
+          "image": "/menu/chocolate-cake.webp"
+        },
+        {
+          "id": "maamoul",
+          "name": { "ar": "معمول", "en": "Maamoul" },
+          "price": 6,
+          "badges": ["vegetarian"]
+        }
+      ]
+    }
+  ]
+}

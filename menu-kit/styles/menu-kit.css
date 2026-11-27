@@ -1,0 +1,160 @@
+/*
+ * Menu kit styles. Import this once, AFTER `@import "tailwindcss"` in the host's CSS:
+ *
+ *   @import "tailwindcss";
+ *   @import "../menu-kit/styles/menu-kit.css";
+ *   @source "../menu-kit/src";
+ *
+ * Nothing here is brand-specific. Every colour, radius and font the components use is a
+ * CSS custom property (--mk-*) that <ThemeScope> sets per business at request time from
+ * that business's theme. The `inline` theme below makes Tailwind utilities such as
+ * `bg-mk-ink` or `border-mk-ink/10` read those properties directly, so changing a business's
+ * colours never needs a rebuild.
+ */
+
+@theme inline {
+  --color-mk-ground: var(--mk-ground);
+  --color-mk-surface: var(--mk-surface);
+  --color-mk-ink: var(--mk-ink);
+  --color-mk-accent: var(--mk-accent);
+  --color-mk-on-accent: var(--mk-on-accent);
+  --color-mk-footer-bg: var(--mk-footer-bg);
+  --color-mk-footer-fg: var(--mk-footer-fg);
+
+  --radius-mk-card: var(--mk-radius-card);
+  --radius-mk-thumb: var(--mk-radius-thumb);
+  --radius-mk-pill: var(--mk-radius-pill);
+}
+
+/* Type scale: fixed across businesses, so layouts behave the same everywhere. */
+@theme {
+  --text-mk-h1: 3rem;
+  --text-mk-h1--line-height: 1.1;
+  --text-mk-h1--letter-spacing: -0.01em;
+  --text-mk-h1--font-weight: 700;
+
+  --text-mk-h2: 2.25rem;
+  --text-mk-h2--line-height: 1.2;
+  --text-mk-h2--font-weight: 600;
+
+  --text-mk-h3: 1.5rem;
+  --text-mk-h3--line-height: 1.3;
+  --text-mk-h3--font-weight: 500;
+
+  --text-mk-h4: 1.125rem;
+  --text-mk-h4--line-height: 1.4;
+  --text-mk-h4--letter-spacing: 0.01em;
+  --text-mk-h4--font-weight: 700;
+
+  --text-mk-eyebrow: 0.8125rem;
+  --text-mk-eyebrow--line-height: 1.5;
+  --text-mk-eyebrow--letter-spacing: 0.05em;
+  --text-mk-eyebrow--font-weight: 700;
+
+  --text-mk-caption: 0.875rem;
+  --text-mk-caption--line-height: 1.5;
+}
+
+/*
+ * In @layer base so the reduced-motion override below (in @layer components) can win.
+ * Unlayered CSS beats every layer regardless of specificity, which would silently keep
+ * smooth scrolling on for people who asked the OS for less motion.
+ */
+@layer base {
+  html:has(.mk-root) {
+    scroll-behavior: smooth;
+    /* Keeps anchored headings clear of the sticky header + category rail. */
+    scroll-padding-top: 8.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+@layer components {
+  .mk-root {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    /* Safety net: nothing inside a menu can create sideways page scroll, whatever the
+       host sets on <html>. `clip` (unlike `hidden`) leaves sticky positioning intact. */
+    overflow-x: clip;
+    background-color: var(--mk-ground);
+    color: var(--mk-ink);
+    font-family: var(--mk-font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* The repeating motif is a fixed layer under the content, so scrolling stays cheap. */
+  .mk-root::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--mk-ground);
+    background-image: var(--mk-pattern);
+    background-repeat: repeat;
+    background-size: var(--mk-pattern-size) var(--mk-pattern-size);
+  }
+
+  /* Arabic needs more leading than Latin at the same size. */
+  .mk-root:lang(ar) {
+    font-family: var(--mk-font-arabic);
+    line-height: 1.8;
+  }
+
+  .mk-display {
+    font-family: var(--mk-font-display);
+  }
+
+  /* The Latin display face never carries Arabic: headings use the Arabic face, heavier. */
+  .mk-root:lang(ar) .mk-display {
+    font-family: var(--mk-font-arabic);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .mk-root :focus-visible {
+    outline: 2px solid var(--mk-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /*
+   * Classic printed-menu leader: name ..... price. A flex rule rather than a border on the
+   * name, so it mirrors correctly under dir="rtl" with no RTL-specific CSS.
+   */
+  .mk-leader {
+    flex: 1 1 auto;
+    align-self: end;
+    margin-bottom: 0.4em;
+    min-width: 1.25rem;
+    border-bottom: 1px dotted currentColor;
+    opacity: 0.28;
+  }
+
+  .mk-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .mk-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:has(.mk-root) {
+      scroll-behavior: auto;
+    }
+
+    .mk-root *,
+    .mk-root *::before,
+    .mk-root *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "slug": "wzzab",
+  "locales": ["ar", "en"],
+  "defaultLocale": "ar",
+  "currency": "SAR",
+  "digits": "arab",
+  "brand": {
+    "name": { "ar": "وزّاب", "en": "WZZAB" },
+    "kicker": { "ar": "مقهى ومخبز محلي", "en": "cafe & local bakery" },
+    "tagline": { "ar": "من الطبيعة", "en": "From Nature" },
+    "storyTitle": { "ar": "من مخبزنا… تبدأ الحكاية", "en": "From our bakery… the story begins" },
+    "storyBody": {
+      "ar": "في وزّاب، نؤمن أن الخبز ليس مجرد مرافق للطبق، بل جزء من هويته.",
+      "en": "At WZZAB we believe bread is not a mere companion to the dish, but part of its identity."
+    },
+    "address": { "ar": "المملكة العربية السعودية", "en": "Saudi Arabia" },
+    "hours": { "ar": "يومياً ٧:٠٠ ص – ١١:٠٠ م", "en": "Daily 7:00 AM – 11:00 PM" },
+    "metaTitle": { "ar": "وزّاب | مقهى ومخبز محلي", "en": "WZZAB | Cafe & Local Bakery" },
+    "phone": "+966500000000",
+    "instagram": "https://instagram.com/wzzab"
+  },
+  "theme": {
+    "colors": { "ground": "#f8e9d1", "surface": "#ffffff", "ink": "#1c1c1c", "accent": "#426337" },
+    "fonts": {
+      "display": "Georgia, \"Times New Roman\", serif",
+      "body": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "arabic": "var(--font-plex-arabic), \"Segoe UI\", sans-serif"
+    },
+    "radius": "soft",
+    "pattern": { "url": "/brand/leaf-pattern.svg", "size": 140 },
+    "logo": { "mark": "/brand/icon.svg", "full": "/brand/logo-full.svg" }
+  },
+  "features": { "prices": true, "calories": true, "search": true },
+  "categories": [
+    {
+      "id": "breakfast",
+      "name": { "ar": "فطور وزّاب", "en": "WZZAB Breakfast" },
+      "items": [
+        {
+          "id": "areekah",
+          "name": { "ar": "عريكة وزّاب", "en": "WZZAB Areekah" },
+          "price": 29,
+          "calories": 251,
+          "image": "/menu/areekah.webp",
+          "badges": ["vegetarian"]
+        },
+        {
+          "id": "local-meat",
+          "name": { "ar": "لحم تيس طازج", "en": "Local Goat Meat" },
+          "description": {
+            "ar": "لحم تيس طازج، مطهو بعناية على الطريقة التقليدية المحلية الأصيلة.",
+            "en": "Fresh local goat meat, carefully cooked in the authentic local tradition."
+          },
+          "price": 39,
+          "calories": 230,
+          "image": "/menu/local-meat.webp",
+          "badges": ["popular"]
+        },
+        {
+          "id": "classic-foul",
+          "name": { "ar": "فول وزّاب الكلاسيك", "en": "Classic WZZAB Foul" },
+          "price": 21,
+          "badges": ["vegan"]
+        }
+      ]
+    },
+    {
+      "id": "sweets",
+      "name": { "ar": "الحلا", "en": "Sweets" },
+      "items": [
+        {
+          "id": "chocolate-cake",
+          "name": { "ar": "تشوكلت كيك", "en": "Chocolate Cake" },
+          "price": 29,
+          "image": "/menu/chocolate-cake.webp"
+        },
+        {
+          "id": "date-maamoul",
+          "name": { "ar": "معمول تمر", "en": "Date Maamoul" },
+          "price": 5,
+          "calories": 130,
+          "image": "/menu/date-maamoul.webp",
+          "badges": ["new"]
+        },
+        {
+          "id": "pecan-tiramisu",
+          "name": { "ar": "تراميسو بيكان", "en": "Pecan Tiramisu" },
+          "price": 28,
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "name": { "ar": "الشاي والقهوة", "en": "Tea & Coffee" },
+      "items": [
+        {
+          "id": "tea-pot",
+          "name": { "ar": "براد شاي", "en": "Tea Pot" },
+          "price": 30,
+          "image": "/menu/tea-pot.webp"
+        },
+        {
+          "id": "saudi-coffee",
+          "name": { "ar": "دلة قهوة سعودية", "en": "Saudi Coffee Pot" },
+          "price": 33
+        },
+        { "id": "karak", "name": { "ar": "كرك", "en": "Karak" }, "price": 9, "badges": ["spicy"] }
+      ]
+    }
+  ]
+}
